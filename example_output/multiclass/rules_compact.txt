@@ -1,0 +1,10 @@
+R004: IF sensor_A is Gaussian(c=0.937, sigma=0.215) [impact=1.000] THEN coefficients {0: 0.3493, 1: 0.0432, 2: -0.3925}; support=251
+R002: IF sensor_A is Gaussian(c=-0.868, sigma=0.240) [impact=1.000] THEN coefficients {0: 0.1199, 1: 0.3062, 2: -0.4261}; support=257
+R010: IF sensor_A is Gaussian(c=0.695, sigma=0.285) [impact=1.000] THEN coefficients {0: -1.3865, 1: 1.2511, 2: 0.1354}; support=94
+R003: IF sensor_A is Gaussian(c=0.459, sigma=0.117) [impact=1.000] THEN coefficients {0: 1.0116, 1: -0.8312, 2: -0.1804}; support=22
+R009: IF sensor_A is Gaussian(c=-0.669, sigma=0.243) [impact=1.000] THEN coefficients {0: -0.5047, 1: 0.4973, 2: 0.0073}; support=70
+R017: IF sensor_A is Gaussian(c=1.177, sigma=0.242) [impact=1.000] THEN coefficients {0: -0.0869, 1: 0.1627, 2: -0.0758}; support=29
+R019: IF sensor_A is Gaussian(c=2.659, sigma=0.233) [impact=1.000] THEN coefficients {0: -0.4151, 1: -0.6404, 2: 1.0555}; support=91
+R016: IF sensor_A is Gaussian(c=-0.878, sigma=0.315) [impact=1.000] THEN coefficients {0: 0.8213, 1: -0.9231, 2: 0.1018}; support=69
+R027: IF sensor_A is Gaussian(c=0.915, sigma=0.337) [impact=1.000] THEN coefficients {0: 0.7873, 1: -0.7391, 2: -0.0482}; support=16
+R053: IF sensor_A is Gaussian(c=-0.305, sigma=0.080) [impact=1.000] THEN coefficients {0: -0.1941, 1: 0.3658, 2: -0.1717}; support=1

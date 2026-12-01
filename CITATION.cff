@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this educational Python implementation, please cite the original paper."
+title: "EFNN-NullUni: educational Python implementation"
+type: software
+version: 0.1.0
+repository-code: "https://github.com/pdecampossouza/EFNN-NullUni"
+authors:
+  - family-names: "de Campos Souza"
+    given-names: "Paulo Vitor"
+preferred-citation:
+  type: article
+  title: "EFNN-NullUni: An evolving fuzzy neural network based on null-uninorm"
+  authors:
+    - family-names: "de Campos Souza"
+      given-names: "Paulo Vitor"
+    - family-names: "Lughofer"
+      given-names: "Edwin"
+  journal: "Fuzzy Sets and Systems"
+  year: 2022
+  volume: 449
+  start: 1
+  end: 31
+  doi: "10.1016/j.fss.2022.01.010"

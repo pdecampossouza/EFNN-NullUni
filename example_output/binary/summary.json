@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "n": 900,
+  "bootstrap": 180,
+  "drift": "gradual",
+  "gamma": 6.0,
+  "forgetting": 0.99,
+  "weighted_soda": true,
+  "connector": "alternating",
+  "multiclass": false,
+  "accuracy": 0.8041666666666667,
+  "frozen_accuracy": 0.7277777777777777,
+  "last_75_accuracy": 0.9333333333333333,
+  "initial_rules": 3,
+  "final_rules": 10,
+  "final_classes": 2,
+  "events": 41
+}

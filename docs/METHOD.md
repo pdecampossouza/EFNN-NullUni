@@ -1,0 +1,27 @@
+# Method mapping and reconstruction decisions
+
+Source: P. V. de Campos Souza and E. Lughofer, *Fuzzy Sets and Systems* 449 (2022), 1–31. [DOI](https://doi.org/10.1016/j.fss.2022.01.010). The historical MATLAB archive was consulted; this implementation is a new equation-guided Python reconstruction, not an exact translation, validated numerical replica, or original experimental artifact.
+
+| Paper | Python | Decision / scope |
+|---|---|---|
+| Eqs. 8, 16–17; Table 2 | `operators.py` | Interior piecewise null-uninorm and crisp min/max cases. The MATLAB neuron variants use a linear transformation (Eq. 15), unlike Eq. 17. Eq. 17 has p(0,a,β)=a and p(1,a,β)=β, so the public relevance input is complemented before applying it to make 1 mean fully relevant. β=1 for AND and β=0 for OR; the interior example uses β=u unless specified. |
+| Eqs. 20, 26–46 | `weighted_soda.py` | Weighted Euclidean and square-root cosine dissimilarity in all stages, including mode identification and assignment. Density computed from weighted cumulative proximity, with deterministic tie handling. MATLAB `primeiraCamadaSoda.m` invokes `OldSODA` offline, and the historical `SODA.m` uses unweighted distances in several online operations; these are not silently copied. |
+| Eqs. 22–25 | `feature_relevance.py` | Full class covariance using Welford rank-one updates, sum of sample covariances as printed in Eq. 25, regularized trace of inverse within-scatter times between-scatter. The historical offline code uses ratio of traces and count-weighted covariance; the online code uses trace of the inverse product. We follow the paper consistently. |
+| Eqs. 47–55 | `weighted_soda.py` | DA-plane assignment, weighted-distance merge and density peak refresh at every sample (chunk size 1). Global magnitude radius is exact from running feature moments for current weights; angular radius is approximated from support-weighted plane centers because exact normalization under changing weights cannot be recovered from those moments. |
+| Sec. 3.1.2, step 7 | `weighted_soda.py` | Exact bootstrap Voronoi widths; online widths use pooled DA-plane moments assigned to focal modes. This is a bounded-state-by-plane approximation, not exact reassignment of all historical observations. A width floor of 0.08 in demo input units prevents singular Gaussians. No artificial IEFNN-style rule budget, coverage or Bhattacharyya gate. |
+| Eqs. 56–60 | `efnn_nulluni.py` | Deterministic alternating AND/OR by focal ID, or fixed AND/OR; not learned logical selection or original random parameter sequence. Bias + raw activations. Two indicator outputs for binary classification, argmax; the paper also describes signed singleton binary scoring. New labels append output columns only after revelation. |
+| Eqs. 61–64 | `learning.py` | Moore–Penrose pseudoinverse with cutoff, shared inverse-Hessian state, ω=1000, ψ=1 by model default. Demo ψ=.99; not the paper default. On structure changes retain matched focal-ID submatrices, remove retired rows/columns, initialize new coefficients to zero and inverse-Hessian diagonal to ω. This bookkeeping is a reconstruction choice; no guarantee of exact LS equivalence across changes. |
+| Eqs. 65–68 | `interpretability.py` | Highest Gaussian intersection is exp(-0.5*((c1-c2)/(σ1+σ2))²), including equal-center limit. Minimum t-norm across features, degree of change = 1 − overlap. Equal-center spread-only changes yield zero on this measure; it is not a full shape metric. Only shared focal IDs are compared, and a retired mode can reappear with reset consequent state. |
+| Sec. 5.3 | `demo.py` | Predict and explain before label or model update. Fixed synthetic generators and explicit frozen baseline. Accuracy cumulative and rolling. |
+
+## Data and state
+
+No historical training dataset or original third-party code is distributed. The synthetic stream uses raw comparable-scale features, no fit on future data. The user should fit any external preprocessing on the bootstrap and apply it unchanged to future samples. The core retains class statistics, DA-plane statistics, current modes and recursive consequent state. The number of DA planes can grow; there is no hard memory bound. The demonstration additionally retains observations, snapshots, prediction logs and events for visualization, so the complete demo is not memoryless.
+
+## Structural interpretability
+
+The model provides geometric membership functions and weighted fuzzy rule text. Feature-display thresholds (0.8 by default, as in the paper's example) do not delete inputs or change predictions. Class coefficients and additive scores are unconstrained regression quantities, not probabilities. Local decomposition includes the bias and every rule, with no responsibility normalization. Degree-of-change is a structural diagnostic, not a validated drift detector or proof of human understanding. No cross-platform MATLAB parity or original paper benchmark replication is claimed.
+
+## References and attribution
+
+SODA method: X. Gu, P. Angelov, D. Kangin, J. C. Principe, “Self-organised direction aware data partitioning algorithm,” *Information Sciences* 423 (2018), 80–95. The reference MATLAB routines were supplied for inspection and are not redistributed. The paper is open access CC BY; that article license does not automatically license the accompanying software. A repository software license remains to be selected by the owner.
